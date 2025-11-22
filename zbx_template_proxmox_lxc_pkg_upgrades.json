@@ -38,14 +38,19 @@
                                         "expression": "last(/Discover Upgradable Packages/pkg.upgradable.count[{#ENTITY_TYPE},{#LXC_ID}])>={$PKG_UPGRADE_THRESHOLD}",
                                         "recovery_mode": "RECOVERY_EXPRESSION",
                                         "recovery_expression": "last(/Discover Upgradable Packages/pkg.upgradable.count[{#ENTITY_TYPE},{#LXC_ID}])<{$PKG_UPGRADE_THRESHOLD}",
-                                        "name": "High Upgradable Package Count on {#ENTITY_ID}",
+                                        "name": "High Upgradable Package Count on {#ENTITY_ID} ({#LXC_ID})",
+                                        "opdata": "last(/Discover Upgradable Packages/pkg.upgradable.count[{#ENTITY_TYPE},{#LXC_ID}])",
                                         "priority": "WARNING",
                                         "description": "{ITEM.NAME} has {ITEM.VALUE} upgradable packages. Threshold: > {$PKG_UPGRADE_THRESHOLD}. Check and run necessary updates.",
                                         "manual_close": "YES",
                                         "tags": [
                                             {
+                                                "tag": "component",
+                                                "value": "system"
+                                            },
+                                            {
                                                 "tag": "lxc",
-                                                "value": "lxc/{#ENTITY_ID}"
+                                                "value": "{#ENTITY_TYPE}/{#ENTITY_ID}"
                                             }
                                         ]
                                     }
