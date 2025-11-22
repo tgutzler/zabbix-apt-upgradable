@@ -31,10 +31,29 @@
                                 "type": "ZABBIX_ACTIVE",
                                 "key": "pkg.upgradable.count[{#ENTITY_TYPE},{#LXC_ID}]",
                                 "delay": "1h",
-                                "timeout": "1m"
+                                "timeout": "1m",
+                                "trigger_prototypes": [
+                                    {
+                                        "uuid": "5e008a0a0853436aaa7d6fa47c9faa02",
+                                        "expression": "last(/Discover Upgradable Packages/pkg.upgradable.count[{#ENTITY_TYPE},{#LXC_ID}])>={$PKG_UPGRADE_THRESHOLD}",
+                                        "recovery_mode": "RECOVERY_EXPRESSION",
+                                        "recovery_expression": "last(/Discover Upgradable Packages/pkg.upgradable.count[{#ENTITY_TYPE},{#LXC_ID}])<{$PKG_UPGRADE_THRESHOLD}",
+                                        "name": "High Upgradable Package Count on {#ENTITY_ID}",
+                                        "priority": "WARNING",
+                                        "description": "{ITEM.NAME} has {ITEM.VALUE} upgradable packages. Threshold: > {$PKG_UPGRADE_THRESHOLD}. Check and run necessary updates.",
+                                        "manual_close": "YES"
+                                    }
+                                ]
                             }
                         ],
                         "timeout": "1m"
+                    }
+                ],
+                "macros": [
+                    {
+                        "macro": "{$PKG_UPGRADE_THRESHOLD}",
+                        "value": "5",
+                        "description": "Maximum number of upgradable packages allowed before triggering an alert."
                     }
                 ]
             }
