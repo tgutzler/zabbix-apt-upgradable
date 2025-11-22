@@ -1,0 +1,43 @@
+{
+    "zabbix_export": {
+        "version": "7.4",
+        "template_groups": [
+            {
+                "uuid": "7df96b18c230490a9a0a9e2307226338",
+                "name": "Templates"
+            }
+        ],
+        "templates": [
+            {
+                "uuid": "e9dfbc5468fc4a37837fbb298b2ca3c8",
+                "template": "Discover Upgradable Packages",
+                "name": "Discover Upgradable Packages",
+                "groups": [
+                    {
+                        "name": "Templates"
+                    }
+                ],
+                "discovery_rules": [
+                    {
+                        "uuid": "70e97de893e74bf798e40ec4df9a4173",
+                        "name": "Upgradable Packages",
+                        "type": "ZABBIX_ACTIVE",
+                        "key": "pkg.upgradable.discover",
+                        "delay": "1h",
+                        "item_prototypes": [
+                            {
+                                "uuid": "3f54c33a2ee4455d98a98b92aeb9c2c6",
+                                "name": "Upgradable Packages on {#ENTITY_ID}",
+                                "type": "ZABBIX_ACTIVE",
+                                "key": "pkg.upgradable.count[{#ENTITY_TYPE},{#LXC_ID}]",
+                                "delay": "1h",
+                                "timeout": "1m"
+                            }
+                        ],
+                        "timeout": "1m"
+                    }
+                ]
+            }
+        ]
+    }
+}
